@@ -1,0 +1,54 @@
+{
+  "name": "@halcyon1902/devtools-guard",
+  "version": "1.0.0",
+  "description": "Zero-dependency client-side DevTools detection and DOM integrity protection library.",
+  "author": "halcyon1902 (https://github.com/halcyon1902)",
+  "license": "MIT",
+  "homepage": "https://github.com/halcyon1902/devtools-guard#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/halcyon1902/devtools-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/halcyon1902/devtools-guard/issues"
+  },
+  "keywords": [
+    "devtools",
+    "anti-debugging",
+    "dom-protection",
+    "mutation-observer",
+    "client-side",
+    "security",
+    "zero-dependency"
+  ],
+  "type": "module",
+  "main": "./dist/devtools-guard.cjs",
+  "module": "./dist/devtools-guard.esm.js",
+  "browser": "./dist/devtools-guard.min.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/devtools-guard.esm.js",
+      "require": "./dist/devtools-guard.cjs"
+    },
+    "./browser": "./dist/devtools-guard.min.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

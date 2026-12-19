@@ -27,18 +27,45 @@ Thư viện JavaScript thuần (zero-dependency) hỗ trợ **phát hiện mở 
 
 ## Cài đặt / Nhúng nhanh
 
-### 1. Chế độ tự động (khuyên dùng)
+### 1. Qua npm (ESM / CommonJS / TypeScript — an toàn SSR)
 
-```html
-<script src="devtools-guard.js" dg-ignore-localhost="true" dg-countdown="30"></script>
+```bash
+npm install @halcyon1902/devtools-guard
 ```
 
-### 2. Chế độ khởi tạo thủ công
+```js
+// ESM (Vite, React, Vue, Next.js client component, ...)
+import DevToolsGuard from '@halcyon1902/devtools-guard';
+
+DevToolsGuard({
+  ignoreLocalhost: true,
+  disableContextMenu: true,
+  onDetect(reason) {
+    console.warn('Phát hiện DevTools:', reason);
+  }
+});
+```
+
+```js
+// CommonJS
+const { DevToolsGuard } = require('@halcyon1902/devtools-guard');
+DevToolsGuard({ ignoreLocalhost: true });
+```
+
+> Khi import dưới dạng module (ESM/CJS), thư viện **không** tự khởi chạy và trả về no-op stub an toàn trên môi trường SSR (Node.js/Next.js/Nuxt không có `window`).
+
+### 2. Nhúng trực tiếp bằng `<script>` (tự động)
+
+```html
+<script src="dist/devtools-guard.min.js" dg-ignore-localhost="true" dg-countdown="30"></script>
+```
+
+### 3. Nhúng `<script>` ở chế độ thủ công
 
 Thêm thuộc tính `dg-manual` để tự truyền cấu hình bằng JavaScript:
 
 ```html
-<script src="devtools-guard.js" dg-manual></script>
+<script src="dist/devtools-guard.min.js" dg-manual></script>
 <script>
   DevToolsGuard({
     ignoreLocalhost: true,
@@ -56,6 +83,19 @@ Thêm thuộc tính `dg-manual` để tự truyền cấu hình bằng JavaScrip
   });
 </script>
 ```
+
+## Build từ source
+
+```bash
+npm install
+npm run build
+```
+
+Các file được xuất trong `dist/`:
+- `dist/devtools-guard.js` — bản trình duyệt (IIFE, dễ đọc)
+- `dist/devtools-guard.min.js` — bản trình duyệt (IIFE, minified)
+- `dist/devtools-guard.esm.js` — bản ES Module
+- `dist/devtools-guard.cjs` — bản CommonJS
 
 ## Cấu hình
 
